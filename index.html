@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz sur la Corée du Sud</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 20px;
+      color: #222;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #c2185b;
+    }
+    .question {
+      margin-bottom: 25px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+    }
+    .question h3 {
+      margin-top: 0;
+    }
+    label {
+      display: block;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 12px 24px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: #c2185b;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #a3154c;
+    }
+    #result {
+      text-align: center;
+      font-size: 24px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🇰🇷 Quiz sur la Corée du Sud 🇰🇷</h1>
+
+    <form id="quizForm">
+
+      <div class="question">
+        <h3>1. Quelle est la capitale de la Corée du Sud ?</h3>
+        <label><input type="radio" name="q1" value="0"> Busan</label>
+        <label><input type="radio" name="q1" value="1"> Séoul</label>
+        <label><input type="radio" name="q1" value="0"> Incheon</label>
+      </div>
+
+      <div class="question">
+        <h3>2. Quelle est la langue officielle de la Corée du Sud ?</h3>
+        <label><input type="radio" name="q2" value="1"> Coréen</label>
+        <label><input type="radio" name="q2" value="0"> Japonais</label>
+        <label><input type="radio" name="q2" value="0"> Chinois</label>
+      </div>
+
+      <div class="question">
+        <h3>3. Quelle entreprise sud-coréenne est célèbre pour ses smartphones ?</h3>
+        <label><input type="radio" name="q3" value="0"> Sony</label>
+        <label><input type="radio" name="q3" value="1"> Samsung</label>
+        <label><input type="radio" name="q3" value="0"> Nokia</label>
+      </div>
+
+      <div class="question">
+        <h3>4. Quel est le plat coréen célèbre à base de chou épicé ?</h3>
+        <label><input type="radio" name="q4" value="1"> Kimchi</label>
+        <label><input type="radio" name="q4" value="0"> Sushi</label>
+        <label><input type="radio" name="q4" value="0"> Ramen</label>
+      </div>
+
+      <div class="question">
+        <h3>5. Comment s'appelle la musique pop moderne coréenne ?</h3>
+        <label><input type="radio" name="q5" value="1"> K‑Pop</label>
+        <label><input type="radio" name="q5" value="0"> J‑Pop</label>
+        <label><input type="radio" name="q5" value="0"> Rock</label>
+      </div>
+
+      <div class="question">
+        <h3>6. Quelle ville est la deuxième plus grande de Corée du Sud ?</h3>
+        <label><input type="radio" name="q6" value="1"> Busan</label>
+        <label><input type="radio" name="q6" value="0"> Daegu</label>
+        <label><input type="radio" name="q6" value="0"> Gwangju</label>
+      </div>
+
+      <div class="question">
+        <h3>7. Comment s'appelle l'alphabet coréen ?</h3>
+        <label><input type="radio" name="q7" value="1"> Hangeul</label>
+        <label><input type="radio" name="q7" value="0"> Kanji</label>
+        <label><input type="radio" name="q7" value="0"> Hiragana</label>
+      </div>
+
+      <div class="question">
+        <h3>8. Quel art martial est originaire de Corée du Sud ?</h3>
+        <label><input type="radio" name="q8" value="1"> Taekwondo</label>
+        <label><input type="radio" name="q8" value="0"> Karaté</label>
+        <label><input type="radio" name="q8" value="0"> Kung-fu</label>
+      </div>
+
+      <div class="question">
+        <h3>9. Quelle île touristique est célèbre en Corée du Sud ?</h3>
+        <label><input type="radio" name="q9" value="1"> Jeju</label>
+        <label><input type="radio" name="q9" value="0"> Okinawa</label>
+        <label><input type="radio" name="q9" value="0"> Bali</label>
+      </div>
+
+      <div class="question">
+        <h3>10. Quelle série coréenne est devenue mondialement célèbre en 2021 ?</h3>
+        <label><input type="radio" name="q10" value="1"> Squid Game</label>
+        <label><input type="radio" name="q10" value="0"> Friends</label>
+        <label><input type="radio" name="q10" value="0"> Dark</label>
+      </div>
+
+      <button type="button" onclick="calculateScore()">Afficher le résultat</button>
+    </form>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calculateScore() {
+      let score = 0;
+      const form = document.forms['quizForm'];
+
+      for (let i = 1; i <= 10; i++) {
+        const answers = form['q' + i];
+        if (!answers) continue;
+
+        for (const ans of answers) {
+          if (ans.checked) {
+            score += parseInt(ans.value);
+          }
+        }
+      }
+
+      let message = '';
+      if (score === 10) {
+        message = '🔥 Excellent ! Vous êtes un expert de la Corée du Sud !';
+      } else if (score >= 7) {
+        message = '👏 Très bon score !';
+      } else if (score >= 4) {
+        message = '🙂 Pas mal, mais vous pouvez encore apprendre davantage !';
+      } else {
+        message = '📚 Il est temps d’en apprendre plus sur la Corée du Sud !';
+      }
+
+      document.getElementById('result').innerHTML = `Vous avez obtenu ${score} sur 10<br>${message}`;
+    }
+  </script>
+</body>
+</html>
